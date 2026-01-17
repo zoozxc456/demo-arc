@@ -1,0 +1,15 @@
+name: Test ARC Runner
+
+# 觸發條件：手動觸發 (workflow_dispatch) 或 推送程式碼 (push)
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  simple-test:
+    # 關鍵：這裡必須跟您的 Helm Installation Name 一模一樣
+    runs-on: github-arc-runner-set
+    
+    steps:
+      - name: Run Echo
+        run: echo "Hello! Successfully running on Rancher ARC Runner."
